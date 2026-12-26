@@ -1,0 +1,303 @@
+#ifndef UMI_MSGWND
+#define UMI_MSGWND
+
+&set_msgwnd
+    get $_raw_name, $_char_id, %_num_id
+    mov $__current_speaker, $_char_id
+    mov %__current_speaker_id, %_num_id
+    call sync_speaker_slot
+
+    len %_name_len, $_raw_name
+    if %_name_len <= 1 then
+        set_box 1, "clear"
+        set_box 1, "visible", 0
+        return
+    end
+
+    sub %_name_len, 1
+    mid $_clean_name, $_raw_name, 1, %_name_len
+
+    set_box 1, "text_color", NAMEBOX_TEXT_COLOR, 255
+    set_box 1, "border", NAMEBOX_BORDER_COLOR, 255, 2
+    box_print 1, $_clean_name, 1
+    set_box 1, "visible", 1
+return
+
+&msgwnd_non
+    mov $__current_speaker, ""
+    mov %__current_speaker_id, 0
+    mov %__current_speaker_slot, -1
+    set_box 1, "clear"
+    set_box 1, "visible", 0
+return
+
+; ushiromiya family & humans
+&msgwnd_kin
+    call set_msgwnd, "LKinzo", "kin", 1
+return
+
+&msgwnd_ki2
+    call set_msgwnd, "LKinzo", "ki2", 56
+return
+
+&msgwnd_cla
+    call set_msgwnd, "LKrauss", "cla", 2
+return
+
+&msgwnd_nat
+    call set_msgwnd, "LNatsuhi", "nat", 3
+return
+
+&msgwnd_jes
+    call set_msgwnd, "LJessica", "jes", 4
+return
+
+&msgwnd_eva
+    call set_msgwnd, "LEva", "eva", 5
+return
+
+&msgwnd_hid
+    call set_msgwnd, "LHideyoshi", "hid", 6
+return
+
+&msgwnd_geo
+    call set_msgwnd, "LGeorge", "geo", 7
+return
+
+&msgwnd_rud
+    call set_msgwnd, "LRudolf", "rud", 8
+return
+
+&msgwnd_kir
+    call set_msgwnd, "LKyrie", "kir", 9
+return
+
+&msgwnd_but
+    call set_msgwnd, "LBattler", "but", 10
+return
+
+&msgwnd_bu3
+    call set_msgwnd, "LBattler", "bu3", 10
+return
+
+&msgwnd_enj
+    call set_msgwnd, "LAnge", "enj", 11
+return
+
+&msgwnd_en2
+    call set_msgwnd, "LAnge", "en2", 11
+return
+
+&msgwnd_en3
+    call set_msgwnd, "LAnge", "en3", 11
+return
+
+&msgwnd_ros
+    call set_msgwnd, "LRosa", "ros", 12
+return
+
+&msgwnd_mar
+    call set_msgwnd, "LMaria", "mar", 13
+return
+
+&msgwnd_nan
+    call set_msgwnd, "LNanjo", "nan", 19
+return
+
+&msgwnd_na2
+    call set_msgwnd, "LMasayuki Nanjo", "na2", 25
+return
+
+&msgwnd_ama
+    call set_msgwnd, "LAmakusa", "ama", 20
+return
+
+&msgwnd_oko
+    call set_msgwnd, "LOkonogi", "oko", 21
+return
+
+&msgwnd_kas
+    call set_msgwnd, "LKasumi", "kas", 22
+return
+
+&msgwnd_pro
+    call set_msgwnd, "LProfessor Ootsuki", "pro", 23
+return
+
+&msgwnd_kaw
+    call set_msgwnd, "LKawabata", "kaw", 24
+return
+
+&msgwnd_ku2
+    call set_msgwnd, "LSaburo Kumasawa", "ku2", 26
+return
+
+&msgwnd_sak
+    call set_msgwnd, "LSakutarou", "sak", 33
+return
+
+&msgwnd_rio
+    call set_msgwnd, "LLion", "rio", 53
+return
+
+; servants & furniture
+&msgwnd_gen
+    call set_msgwnd, "LGenji", "gen", 14
+return
+
+&msgwnd_sha
+    call set_msgwnd, "LShannon", "sha", 15
+return
+
+&msgwnd_kan
+    call set_msgwnd, "LKanon", "kan", 16
+return
+
+&msgwnd_goh
+    call set_msgwnd, "LGohda", "goh", 17
+return
+
+&msgwnd_kum
+    call set_msgwnd, "LKumasawa", "kum", 18
+return
+
+&msgwnd_ron
+    call set_msgwnd, "LRonove", "ron", 31
+return
+
+&msgwnd_gap
+    call set_msgwnd, "LGaap", "gap", 32
+return
+
+&msgwnd_goa
+    call set_msgwnd, "LGoat", "goa", 45
+return
+
+&msgwnd_go2
+    call set_msgwnd, "LGoat", "go2", 45
+return
+
+&msgwnd_zep
+    call set_msgwnd, "LZepar", "zep", 51
+return
+
+&msgwnd_fur
+    call set_msgwnd, "LFurfur", "fur", 52
+return
+
+; seven stakes of purgatory
+&msgwnd_rg1
+    call set_msgwnd, "LLucifer", "rg1", 38
+return
+
+&msgwnd_rg2
+    call set_msgwnd, "LLeviathan", "rg2", 39
+return
+
+&msgwnd_rg3
+    call set_msgwnd, "LSatan", "rg3", 40
+return
+
+&msgwnd_rg4
+    call set_msgwnd, "LBelphegor", "rg4", 41
+return
+
+&msgwnd_rg5
+    call set_msgwnd, "LMammon", "rg5", 42
+return
+
+&msgwnd_rg6
+    call set_msgwnd, "LBeelzebub", "rg6", 43
+return
+
+&msgwnd_rg7
+    call set_msgwnd, "LAsmodeus", "rg7", 44
+return
+
+; chiester sisters
+&msgwnd_s00
+    call set_msgwnd, "LSiesta 00", "s00", 37
+return
+
+&msgwnd_s41
+    call set_msgwnd, "LSiesta 410", "s41", 36
+return
+
+&msgwnd_s45
+    call set_msgwnd, "LSiesta 45", "s45", 35
+return
+
+&msgwnd_s55
+    call set_msgwnd, "LSiesta 556", "s55", 58
+return
+
+&msgwnd_s56
+    call set_msgwnd, "LSiesta 556", "s56", 58
+return
+
+; witches & inquisitors
+&msgwnd_bea
+    call set_msgwnd, "LBeatrice", "bea", 27
+return
+
+&msgwnd_be2
+    call set_msgwnd, "LBeatrice", "be2", 57
+return
+
+&msgwnd_be3
+    call set_msgwnd, "LBeatrice", "be3", 27
+return
+
+&msgwnd_be4
+    call set_msgwnd, "LBeatrice", "be4", 27
+return
+
+&msgwnd_ev2
+    call set_msgwnd, "LEVA-Beatrice", "ev2", 34
+return
+
+&msgwnd_ber
+    call set_msgwnd, "LBernkastel", "ber", 28
+return
+
+&msgwnd_lam
+    call set_msgwnd, "LLambdadelta", "lam", 29
+return
+
+&msgwnd_wal
+    call set_msgwnd, "LVirgilia", "wal", 30
+return
+
+&msgwnd_eri
+    call set_msgwnd, "LErika", "eri", 46
+return
+
+&msgwnd_dla
+    call set_msgwnd, "LDlanor", "dla", 47
+return
+
+&msgwnd_ger
+    call set_msgwnd, "LGertrude", "ger", 48
+return
+
+&msgwnd_cor
+    call set_msgwnd, "LCornelia", "cor", 49
+return
+
+&msgwnd_fea
+    call set_msgwnd, "LFeatherine", "fea", 50
+return
+
+&msgwnd_fe2
+    call set_msgwnd, "LFeatherine", "fe2", 50
+return
+
+&msgwnd_wil
+    call set_msgwnd, "LWillard", "wil", 54
+return
+
+&msgwnd_cur
+    call set_msgwnd, "LClair", "cur", 55
+return
+
+#endif ; UMI_MSGWND
