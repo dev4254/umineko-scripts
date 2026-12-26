@@ -1,0 +1,78 @@
+#ifndef UMI_EFFECTS
+#define UMI_EFFECTS
+
+; mask paths 
+#define msk_1       PATH_TO_MASKS "1.png"
+#define msk_2       PATH_TO_MASKS "2.png"
+#define msk_c       PATH_TO_MASKS "c.png"
+#define msk_down    PATH_TO_MASKS "down.png"
+#define msk_kanon_r PATH_TO_MASKS "kanon_r.png"
+#define msk_left    PATH_TO_MASKS "left.png"
+#define msk_m1      PATH_TO_MASKS "m1.png"
+#define msk_right   PATH_TO_MASKS "right.png"
+#define msk_up      PATH_TO_MASKS "up.png"
+#define msk_x       PATH_TO_MASKS "x.png"
+
+; crossfade (type 10)
+effect 2,  10, 1000
+effect 22, 10, 400
+effect 42, 10, 3000
+effect 62, 10, 200
+effect 80, 10, 200
+
+; left wipe (type 18)
+effect 3,  18, 1300, msk_left
+effect 23, 18, 300,  msk_left
+effect 43, 18, 3000, msk_left
+effect 63, 18, 300,  msk_left
+effect 83, 18, 5,    msk_left
+
+; right wipe (type 18)
+effect 4,  18, 1300, msk_right
+effect 24, 18, 300,  msk_right
+effect 44, 18, 3000, msk_right
+effect 64, 18, 300,  msk_right
+effect 84, 18, 5,    msk_right
+
+; down wipe (type 18)
+effect 5,  18, 1300, msk_down
+effect 25, 18, 300,  msk_down
+effect 45, 18, 3000, msk_down
+effect 65, 18, 300,  msk_down
+effect 85, 18, 5,    msk_down
+
+; up wipe (type 18)
+effect 6,  18, 1300, msk_up
+effect 26, 18, 300,  msk_up
+effect 46, 18, 3000, msk_up
+effect 66, 18, 300,  msk_up
+effect 86, 18, 5,    msk_up
+
+; x wipe (type 18)
+effect 7,  18, 1300, msk_x
+effect 27, 18, 300,  msk_x
+effect 47, 18, 3000, msk_x
+effect 67, 18, 300,  msk_x
+
+; center wipe (type 18)
+effect 8,  18, 1300, msk_c
+effect 28, 18, 300,  msk_c
+effect 48, 18, 3000, msk_c
+effect 68, 18, 300,  msk_c
+effect 88, 18, 1,    msk_c
+
+; m1 wipe (type 18)
+effect 9,  18, 1300, msk_m1
+effect 29, 18, 300,  msk_m1
+effect 49, 18, 3000, msk_m1
+effect 69, 18, 300,  msk_m1
+
+; double doors (type 18)
+effect 10, 18, 3000, msk_1
+effect 30, 18, 300,  msk_1
+effect 50, 18, 3000, msk_1
+
+effect 11, 18, 3000, msk_2
+effect 31, 18, 300,  msk_2
+
+#endif ; UMI_EFFECTS
