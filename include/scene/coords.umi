@@ -1,0 +1,103 @@
+#ifndef UMI_COORDS
+#define UMI_COORDS
+
+&init_coords
+    get $_cfg_path
+    ini_load $_cfg_path
+return
+
+&apply_bg_coords
+    get %_cslot, $_cname
+    if $_cname == "black" or $_cname == "white" then
+        return
+    end
+    set_slot %_cslot, "xpos", 0, 0
+    set_slot %_cslot, "ypos", 0, 0
+return
+
+; resolve body anchor from default.txt
+&apply_spr_coords
+    get %_cslot, $_cchar, $_cemo
+
+    mov $_k1_l, $_cemo
+    add $_k1_l, "_left"
+    mov $_k1_t, $_cemo
+    add $_k1_t, "_top"
+
+    ini_getf @_px, $_cchar, $_k1_l, -1.0
+    ini_getf @_py, $_cchar, $_k1_t, -1.0
+
+    if @_px < 0.0 then
+        mov $_k2_l, $_cchar
+        add $_k2_l, "_"
+        add $_k2_l, $_k1_l
+        ini_getf @_px, $_cchar, $_k2_l, -1.0
+    end
+
+    if @_py < 0.0 then
+        mov $_k2_t, $_cchar
+        add $_k2_t, "_"
+        add $_k2_t, $_k1_t
+        ini_getf @_py, $_cchar, $_k2_t, -1.0
+    end
+
+    set_slot %_cslot, "pivot_x", @_px, 0
+    set_slot %_cslot, "pivot_y", @_py, 0
+return
+
+; calc mouth pivot relative to body anchor
+&apply_mouth_coords
+    get %_mslot, $_mchar, $_mpose
+
+    ; base body pivot (_left, _top)
+    mov $_k_bl, $_mpose
+    add $_k_bl, "_left"
+    mov $_k_bt, $_mpose
+    add $_k_bt, "_top"
+
+    ini_getf @_bl, $_mchar, $_k_bl, -1.0
+    ini_getf @_bt, $_mchar, $_k_bt, -1.0
+
+    if @_bl < 0.0 then
+        mov $_k2_bl, $_mchar
+        add $_k2_bl, "_"
+        add $_k2_bl, $_k_bl
+        ini_getf @_bl, $_mchar, $_k2_bl, -1.0
+    end
+
+    if @_bt < 0.0 then
+        mov $_k2_bt, $_mchar
+        add $_k2_bt, "_"
+        add $_k2_bt, $_k_bt
+        ini_getf @_bt, $_mchar, $_k2_bt, -1.0
+    end
+
+    ; mouth offset (_x, _y)
+    mov $_k_mx, $_mpose
+    add $_k_mx, "_x"
+    mov $_k_my, $_mpose
+    add $_k_my, "_y"
+
+    ini_getf @_mx, $_mchar, $_k_mx, -1.0
+    ini_getf @_my, $_mchar, $_k_my, -1.0
+
+    if @_mx < 0.0 or @_my < 0.0 then
+        mov $_k2_mx, $_mchar
+        add $_k2_mx, "_"
+        add $_k2_mx, $_k_mx
+        mov $_k2_my, $_mchar
+        add $_k2_my, "_"
+        add $_k2_my, $_k_my
+        ini_getf @_mx, $_mchar, $_k2_mx, -1.0
+        ini_getf @_my, $_mchar, $_k2_my, -1.0
+    end
+
+    if @_bl >= 0.0 and @_mx >= 0.0 then
+        mov @_mpx, @_bl - @_mx
+        mov @_mpy, @_bt - @_my
+        set_slot %_mslot, "pivot_x", @_mpx, 0
+        set_slot %_mslot, "pivot_y", @_mpy, 0
+    end
+return
+
+#endif ; UMI_COORDS
