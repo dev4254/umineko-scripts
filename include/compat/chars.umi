@@ -1,0 +1,273 @@
+#ifndef UMI_CHARS
+#define UMI_CHARS
+
+arr "char_slot_by_id", %, 64
+arr "char_pose_by_id", $, 64
+
+; map sprite folder code -> numeric char id (matches msgwnd.umi ids)
+&resolve_char_id
+    get $_rc_code
+    mov %0, 0
+
+    if $_rc_code == "kin" then
+        mov %0, 1
+        return
+    end
+    if $_rc_code == "cla" then
+        mov %0, 2
+        return
+    end
+    if $_rc_code == "nat" then
+        mov %0, 3
+        return
+    end
+    if $_rc_code == "jes" then
+        mov %0, 4
+        return
+    end
+    if $_rc_code == "eva" then
+        mov %0, 5
+        return
+    end
+    if $_rc_code == "hid" then
+        mov %0, 6
+        return
+    end
+    if $_rc_code == "geo" then
+        mov %0, 7
+        return
+    end
+    if $_rc_code == "rud" then
+        mov %0, 8
+        return
+    end
+    if $_rc_code == "kir" then
+        mov %0, 9
+        return
+    end
+    if $_rc_code == "but" or $_rc_code == "bu3" then
+        mov %0, 10
+        return
+    end
+    if $_rc_code == "enj" or $_rc_code == "en2" or $_rc_code == "en3" then
+        mov %0, 11
+        return
+    end
+    if $_rc_code == "ros" then
+        mov %0, 12
+        return
+    end
+    if $_rc_code == "mar" then
+        mov %0, 13
+        return
+    end
+    if $_rc_code == "gen" then
+        mov %0, 14
+        return
+    end
+    if $_rc_code == "sha" then
+        mov %0, 15
+        return
+    end
+    if $_rc_code == "kan" then
+        mov %0, 16
+        return
+    end
+    if $_rc_code == "goh" then
+        mov %0, 17
+        return
+    end
+    if $_rc_code == "kum" then
+        mov %0, 18
+        return
+    end
+    if $_rc_code == "nan" then
+        mov %0, 19
+        return
+    end
+    if $_rc_code == "ama" then
+        mov %0, 20
+        return
+    end
+    if $_rc_code == "oko" then
+        mov %0, 21
+        return
+    end
+    if $_rc_code == "kas" then
+        mov %0, 22
+        return
+    end
+    if $_rc_code == "pro" then
+        mov %0, 23
+        return
+    end
+    if $_rc_code == "kaw" then
+        mov %0, 24
+        return
+    end
+    if $_rc_code == "na2" then
+        mov %0, 25
+        return
+    end
+    if $_rc_code == "ku2" then
+        mov %0, 26
+        return
+    end
+    if $_rc_code == "bea" or $_rc_code == "be3" or $_rc_code == "be4" then
+        mov %0, 27
+        return
+    end
+    if $_rc_code == "ber" then
+        mov %0, 28
+        return
+    end
+    if $_rc_code == "lam" then
+        mov %0, 29
+        return
+    end
+    if $_rc_code == "wal" then
+        mov %0, 30
+        return
+    end
+    if $_rc_code == "ron" then
+        mov %0, 31
+        return
+    end
+    if $_rc_code == "gap" then
+        mov %0, 32
+        return
+    end
+    if $_rc_code == "sak" then
+        mov %0, 33
+        return
+    end
+    if $_rc_code == "ev2" then
+        mov %0, 34
+        return
+    end
+    if $_rc_code == "s45" then
+        mov %0, 35
+        return
+    end
+    if $_rc_code == "s41" then
+        mov %0, 36
+        return
+    end
+    if $_rc_code == "s00" then
+        mov %0, 37
+        return
+    end
+    if $_rc_code == "rg1" then
+        mov %0, 38
+        return
+    end
+    if $_rc_code == "rg2" then
+        mov %0, 39
+        return
+    end
+    if $_rc_code == "rg3" then
+        mov %0, 40
+        return
+    end
+    if $_rc_code == "rg4" then
+        mov %0, 41
+        return
+    end
+    if $_rc_code == "rg5" then
+        mov %0, 42
+        return
+    end
+    if $_rc_code == "rg6" then
+        mov %0, 43
+        return
+    end
+    if $_rc_code == "rg7" then
+        mov %0, 44
+        return
+    end
+    if $_rc_code == "goa" or $_rc_code == "go2" then
+        mov %0, 45
+        return
+    end
+    if $_rc_code == "eri" then
+        mov %0, 46
+        return
+    end
+    if $_rc_code == "dla" then
+        mov %0, 47
+        return
+    end
+    if $_rc_code == "ger" then
+        mov %0, 48
+        return
+    end
+    if $_rc_code == "cor" then
+        mov %0, 49
+        return
+    end
+    if $_rc_code == "fea" or $_rc_code == "fe2" then
+        mov %0, 50
+        return
+    end
+    if $_rc_code == "zep" then
+        mov %0, 51
+        return
+    end
+    if $_rc_code == "fur" then
+        mov %0, 52
+        return
+    end
+    if $_rc_code == "rio" then
+        mov %0, 53
+        return
+    end
+    if $_rc_code == "wil" then
+        mov %0, 54
+        return
+    end
+    if $_rc_code == "cur" then
+        mov %0, 55
+        return
+    end
+    if $_rc_code == "ki2" then
+        mov %0, 56
+        return
+    end
+    if $_rc_code == "be2" then
+        mov %0, 57
+        return
+    end
+    if $_rc_code == "s55" or $_rc_code == "s56" then
+        mov %0, 58
+        return
+    end
+return
+
+&save_char_slot
+    get $_sc_name, %_sc_slot, $_sc_pose
+    call resolve_char_id, $_sc_name
+    if %0 > 0 then
+        mov char_slot_by_id[%0], %_sc_slot
+        mov char_pose_by_id[%0], $_sc_pose
+    end
+return
+
+&sync_speaker_slot
+    mov %__current_speaker_slot, -1
+    mov $__current_speaker_pose, ""
+    if %__current_speaker_id > 0 and %__current_speaker_id < 64 then
+        mov %__current_speaker_slot, char_slot_by_id[%__current_speaker_id]
+        mov $__current_speaker_pose, char_pose_by_id[%__current_speaker_id]
+    end
+return
+
+&reset_char_slots
+    mov %_i, 0
+    while %_i < 64 do
+        mov char_slot_by_id[%_i], -1
+        mov char_pose_by_id[%_i], ""
+        inc %_i
+    end
+return
+
+#endif ; UMI_CHARS
