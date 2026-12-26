@@ -1,0 +1,77 @@
+#ifndef UMI_INPUT
+#define UMI_INPUT
+
+&input_loop async
+    *input_loop
+    ; dont steal clicks when menu or save screen is open
+    if %ui_menu_active == 1 then
+        mov %_IS_SKIP_CTRL_ACTIVE, 0
+        wait 50
+        goto *input_loop
+    end
+
+    ; fast skip while holding ctrl
+    is_key_down LEFT_CTRL, %_lctrl
+    is_key_down RIGHT_CTRL, %_rctrl
+
+    if %_lctrl == 1 or %_rctrl == 1 then
+        mov %_IS_SKIP_CTRL_ACTIVE, 1
+        if %ui_hidden == 1 then
+            mov %ui_hidden, 0
+            set_box 0, "visible", 1
+            if $__current_speaker != "" then
+                set_box 1, "visible", 1
+            end
+        end
+        advance_dialogue
+        wait 3
+        goto *input_loop
+    end
+
+    mov %_IS_SKIP_CTRL_ACTIVE, 0
+
+    ; poll single key / mouse / touch events
+    poll_input %has_ev, $ev, %mx, %my
+    if %has_ev == 0 then
+        wait_input
+        goto *input_loop
+    end
+
+    ; quit game
+    if $ev == KEY_ESC or $ev == ANDROID_BACK then
+        quit_engine
+    end
+
+    ; toggle ui visibility
+    if $ev == KEY_H or $ev == MOUSE_RIGHT then
+        if %ui_hidden == 0 then
+            mov %ui_hidden, 1
+            set_box 0, "visible", 0
+            set_box 1, "visible", 0
+        else
+            mov %ui_hidden, 0
+            set_box 0, "visible", 1
+            if $__current_speaker != "" then
+                set_box 1, "visible", 1
+            end
+        end
+        goto *input_loop
+    end
+
+    ; advance dialogue line
+    if $ev == MOUSE_LEFT or $ev == KEY_SPACE or $ev == KEY_ENTER or $ev == KEY_RIGHT_ENTER or $ev == KEY_DOWN or $ev == KEY_RIGHT or $ev == WHEEL_DOWN or $ev == TOUCH_TAP then
+        if %ui_hidden == 1 then
+            mov %ui_hidden, 0
+            set_box 0, "visible", 1
+            if $__current_speaker != "" then
+                set_box 1, "visible", 1
+            end
+        else
+            advance_dialogue
+        end
+    end
+
+    goto *input_loop
+return
+
+#endif ; UMI_INPUT
