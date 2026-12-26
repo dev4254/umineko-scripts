@@ -1,0 +1,35 @@
+#ifndef UMI_RENDER
+#define UMI_RENDER
+
+&render_loop async
+    *render_loop
+    ; rebake static stage only when bg or sprites changed
+    if %stage_dirty == 1 then
+        bake_stage
+        mov %stage_dirty, 0
+    end
+
+    ; draw cached stage + active mouth + ui boxes
+    clear_frame
+    draw_stage
+
+    if %_active_m_slot >= 0 then
+        render_slot %_active_m_slot
+    end
+
+    draw_box 0
+    draw_box 1
+    present
+
+    ; run 60fps when animating/typing, throttle down when idle
+    grs %_render_state
+    if %render_busy == 1 or %_render_state == 1 then
+        wait DELAY_ACTIVE
+    else
+        wait DELAY_IDLE / 20
+    end
+
+    goto *render_loop
+return
+
+#endif ; UMI_RENDER
