@@ -1,0 +1,58 @@
+#ifndef UMI_INIT
+#define UMI_INIT
+
+&init_engine
+    call init_coords, PATH_TO_COORDS
+    call init_textbox
+    call init_namebox
+    call input_loop
+    call render_loop
+return
+
+; main dialogue window (box 0)
+&init_textbox
+    set_box 0, "preset", "adv"
+    set_box 0, "rect", 115, 745, 1690, 280
+    set_box 0, "padding", 28, 22, 28, 20
+    set_box 0, "radius", 12
+    set_box 0, "fill", #2A1214, 225
+    set_box 0, "fill_bottom", #14080A, 240
+    set_box 0, "gradient", 1
+    set_box 0, "border", NAMEBOX_BORDER_COLOR, 255, 2
+    set_box 0, "edge_light", #FFE2A8, 85
+    set_box 0, "edge_shadow", #000000, 175
+    set_box 0, "edge_width", 2
+    set_box 0, "fade_time", 160, 140
+    set_box 0, "slide", 0, 8
+    set_box 0, "font_size", 28
+    set_box 0, "line_spacing", 1.22
+    set_box 0, "shadow", 1, 2, 2, 210
+    set_box 0, "speed", 22
+    set_box 0, "visible", 0
+    bind_dialogue 0
+return
+
+; speaker nameplate (box 1)
+&init_namebox
+    set_box 1, "preset", "nameplate"
+    set_box 1, "rect", 115, 682, 420, 54
+    set_box 1, "padding", 18, 8, 18, 8
+    set_box 1, "radius", 10
+    set_box 1, "fill", #2E1416, 235
+    set_box 1, "fill_bottom", #180A0C, 245
+    set_box 1, "gradient", 1
+    set_box 1, "border", NAMEBOX_BORDER_COLOR, 255, 2
+    set_box 1, "edge_light", #FFE2A8, 90
+    set_box 1, "edge_shadow", #000000, 175
+    set_box 1, "edge_width", 2
+    set_box 1, "fade_time", 140, 120
+    set_box 1, "slide", 0, 4
+    set_box 1, "text_color", NAMEBOX_TEXT_COLOR, 255
+    set_box 1, "font_size", 28
+    set_box 1, "speed", 0
+    set_box 1, "align_v", 1
+    set_box 1, "visible", 0
+    set_box 1, "text_offset_y", -8
+return
+
+#endif ; UMI_INIT
