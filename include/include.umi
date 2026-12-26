@@ -1,0 +1,23 @@
+#ifndef UMI_INCLUDE
+#define UMI_INCLUDE
+
+#include "include/set.umi"
+
+#include "include/scene/coords.umi"
+#include "include/scene/effects.umi"
+#include "include/scene/locale.umi"
+#include "include/scene/lv.umi"
+
+#include "include/compat/chars.umi"
+#include "include/compat/msgwnd.umi"
+#include "include/compat/func.umi"
+
+#include "include/core/init.umi"
+#include "include/core/input.umi"
+#include "include/core/render.umi"
+
+#include "include/ui/ui.umi"
+
+call init_engine
+
+#endif ; UMI_INCLUDE
