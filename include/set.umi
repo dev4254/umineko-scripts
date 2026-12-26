@@ -1,0 +1,90 @@
+#ifndef UMI_SET
+#define UMI_SET
+
+; *** asset paths ***
+
+#define PATH_TO_MASKS    "D:/umineko-rebuild/assets/bg/masks/"
+#define PATH_TO_BG       "D:/umineko-rebuild/assets/bg/"
+#define PATH_TO_SPRITES  "D:/umineko-rebuild/assets/sprites/"
+#define PATH_TO_BGM      "D:/umineko-rebuild/assets/bgm/"
+#define PATH_TO_VOICE    "D:/umineko-rebuild/assets/voice/"
+#define PATH_TO_SE       "D:/umineko-rebuild/assets/se/"
+#define PATH_TO_COORDS   "D:/umineko-rebuild/scripts/story/default.txt"
+#define PATH_TO_ANIMS    "D:/umineko-rebuild/assets/movie/masked/anims/"
+#define PATH_TO_VIDEO    "D:/umineko-rebuild/assets/movie/"
+#define PATH_TO_PAMS     "D:/umineko-rebuild/assets/movie/masked/"
+#define PATH_TO_BUTTONS  "D:/umineko-rebuild/assets/bg/menu/"
+#define PATH_TO_SAVES    "D:/umineko-rebuild/saves/"
+#define PATH_TO_GRAPHICS "D:/umineko-rebuild/assets/graphics/"
+
+; *** ui colors & frame delays ***
+
+#define NAMEBOX_TEXT_COLOR   #F5D796
+#define NAMEBOX_BORDER_COLOR #C89B54
+
+#define DELAY_ACTIVE 16
+#define DELAY_IDLE   1000
+
+; *** active locale ***
+
+#define ENGLISH
+
+#ifdef ENGLISH
+    #define USED_LOCALE "en/"
+#else
+    #define USED_LOCALE "jp/"
+#endif
+
+
+; *** key & input event defs ***
+
+#define KEY_SPACE           "key_space"
+#define KEY_ENTER           "key_return"
+#define KEY_RIGHT_ENTER     "key_keypad enter"
+#define KEY_ESC             "key_escape"
+#define KEY_TAB             "key_tab"
+#define KEY_BACKSPACE       "key_backspace"
+#define KEY_H               "key_h"
+#define KEY_F               "key_f"
+#define KEY_F11             "key_f11"
+
+#define LEFT_CTRL           "key_left ctrl"
+#define RIGHT_CTRL          "key_right ctrl"
+#define LEFT_SHIFT          "key_left shift"
+#define RIGHT_SHIFT         "key_right shift"
+#define LEFT_ALT            "key_left alt"
+#define RIGHT_ALT           "key_right alt"
+
+#define KEY_UP              "key_up"
+#define KEY_DOWN            "key_down"
+#define KEY_LEFT            "key_left"
+#define KEY_RIGHT           "key_right"
+#define KEY_PAGEUP          "key_pageup"
+#define KEY_PAGEDOWN        "key_pagedown"
+
+#define MOUSE_LEFT          "mouse_left"
+#define MOUSE_RIGHT         "mouse_right"
+#define MOUSE_MIDDLE        "mouse_middle"
+#define WHEEL_UP            "wheel_up"
+#define WHEEL_DOWN          "wheel_down"
+#define TOUCH_TAP           "touch_tap"
+#define ANDROID_BACK        "key_ac back"
+
+; *** global state vars ***
+
+mov $__current_speaker, ""
+mov $__current_speaker_pose, ""
+mov %__current_speaker_id, 0
+mov %__current_speaker_slot, -1
+mov %_active_m_slot, -1
+
+mov %stage_dirty, 1
+mov %render_busy, 0
+mov %ui_hidden, 0
+mov %ui_menu_active, 0
+
+mov %_IS_SKIP_CTRL_ACTIVE, 0
+mov %_IS_SKIP_MODE_ACTIVE, 0
+mov %_CURRENT_LV_CH, 0
+
+#endif ; UMI_SET
