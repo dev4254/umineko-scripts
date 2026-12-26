@@ -1,0 +1,110 @@
+#ifndef UMI_LV
+#define UMI_LV
+
+&lv async
+    get %_lv_ch, $_lv_f, $_lv_v
+    mov %_CURRENT_LV_CH, %_lv_ch
+
+    if %_IS_SKIP_CTRL_ACTIVE == 1 then
+        stop_se %_lv_ch
+        return
+    end
+
+    ; cleanup previous mouth if line was skipped early
+    if %_active_m_slot >= 0 then
+        dyn_slot %_active_m_slot, 0
+        free_slot %_active_m_slot
+        mov active_slots[%_active_m_slot], 0
+        mov %_active_m_slot, -1
+        mov %render_busy, 0
+    end
+
+    if %dlg_vol <= 0 then
+        return
+    end
+
+    mov $_lv_path, PATH_TO_VOICE
+    add $_lv_path, $_lv_f
+    add $_lv_path, "/"
+    add $_lv_path, $_lv_v
+    add $_lv_path, ".ogg"
+
+    gafm %_dur_ms, $_lv_path
+    play_se %_lv_ch, $_lv_path, %dlg_vol
+
+    if %__current_speaker_slot < 0 or %_dur_ms <= 0 or $__current_speaker == "" or $__current_speaker_pose == "" then
+        return
+    end
+
+    if active_slots[%__current_speaker_slot] <= 0 then
+        return
+    end
+
+    mov %_m_slot, %__current_speaker_slot + 1
+
+    ; skip mouth overlay if a higher bg layer (like closeups/blackout) covers this speaker
+    mov %_chk, %_m_slot + 1
+    while %_chk < 256 do
+        if bg_slots[%_chk] == 1 then
+            return
+        end
+        inc %_chk
+    end
+
+    ; load 4-cell mouth strip into dynamic slot
+    mov $_m_path, PATH_TO_SPRITES
+    add $_m_path, $__current_speaker
+    add $_m_path, "/2/"
+    add $_m_path, $__current_speaker
+    add $_m_path, "_"
+    add $_m_path, $__current_speaker_pose
+    add $_m_path, ".png"
+
+    lsph $_m_path, %_m_slot
+    gss %_m_slot, %_mw, %_mh
+    if %_mw <= 0 then
+        free_slot %_m_slot
+        return
+    end
+
+    mov %_active_m_slot, %_m_slot
+    mov active_slots[%_m_slot], 1
+    mov %_cell_w, %_mw / 4
+    gcs %_m_slot, 0, 0, %_cell_w, %_mh
+    call apply_mouth_coords, %_m_slot, $__current_speaker, $__current_speaker_pose
+    set_slot %_m_slot, "xpos", slot_xpos[%__current_speaker_slot], 0
+    set_slot %_m_slot, "ypos", slot_ypos[%__current_speaker_slot], 0
+    set_slot %_m_slot, "alpha", slot_alpha[%__current_speaker_slot], 0
+    dyn_slot %_m_slot, 1
+    set_slot %_m_slot, "visible", 1, 0
+    mov %render_busy, 1
+
+    ; lip-sync loop driven by channel amplitude
+    mov %_elapsed, 0
+    while %_elapsed < %_dur_ms do
+        if %_IS_SKIP_CTRL_ACTIVE == 1 then
+            stop_se %_lv_ch
+            goto *lv_cleanup
+        end
+
+        gafamp %_amp, %_lv_ch
+        if %_amp < 12 then
+            gcs %_m_slot, 0, 0, %_cell_w, %_mh
+        elif %_amp < 45 then
+            gcs %_m_slot, %_cell_w * 2, 0, %_cell_w, %_mh
+        else
+            gcs %_m_slot, %_cell_w * 3, 0, %_cell_w, %_mh
+        end
+        wait 40
+        add %_elapsed, 40
+    end
+
+    *lv_cleanup
+    dyn_slot %_m_slot, 0
+    free_slot %_m_slot
+    mov active_slots[%_m_slot], 0
+    mov %_active_m_slot, -1
+    mov %render_busy, 0
+return
+
+#endif ; UMI_LV
