@@ -1,0 +1,1404 @@
+#ifndef UMI_FUNC
+#define UMI_FUNC
+
+#define xpos    "xpos"
+#define ypos    "ypos"
+#define scalex  "scalex"
+#define scaley  "scaley"
+#define alpha   "alpha"
+#define rot     "rot"
+#define visible "visible"
+#define blend   "blend"
+#define color   "color"
+
+#define true    1
+#define false   0
+#define on      1
+#define off     0
+
+#define msk1 699
+#define msk2 698
+#define msk3 697
+
+#define s0_0    0
+#define s0_1    2
+#define s0_2    4
+#define s0_3    6
+#define s0_4    8
+#define s0_5    10
+#define s0_6    12
+#define s0_7    14
+#define s0_8    16
+#define s0_9    18
+#define s0_10   20
+#define s0_11   22
+#define s0_12   24
+#define s0_13   26
+#define s0_14   28
+#define s0_15   30
+#define s0_16   32
+#define s0_17   34
+#define s0_18   36
+#define s0_19   38
+#define s0_20   40
+#define s0_21   42
+#define s0_22   44
+#define s0_23   46
+#define s0_24   48
+#define s0_25   50
+#define s0_26   52
+#define s0_27   54
+#define s0_28   56
+#define s0_29   58
+#define s0_30   60
+
+#define s1_0    62
+#define s1_1    64
+#define s1_2    66
+#define s1_3    68
+#define s1_4    70
+#define s1_5    72
+#define s1_6    74
+#define s1_7    76
+#define s1_8    78
+#define s1_9    80
+#define s1_10   82
+#define s1_11   84
+#define s1_12   86
+#define s1_13   88
+#define s1_14   90
+#define s1_15   92
+#define s1_16   94
+#define s1_17   96
+#define s1_18   98
+#define s1_19   100
+#define s1_20   102
+#define s1_21   104
+#define s1_22   106
+#define s1_23   108
+#define s1_24   110
+#define s1_25   112
+#define s1_26   114
+#define s1_27   116
+#define s1_28   118
+#define s1_29   120
+#define s1_30   122
+
+#define s2_0    124
+#define s2_1    126
+#define s2_2    128
+#define s2_3    130
+#define s2_4    132
+#define s2_5    134
+#define s2_6    136
+#define s2_7    138
+#define s2_8    140
+#define s2_9    142
+#define s2_10   144
+#define s2_11   146
+#define s2_12   148
+#define s2_13   150
+#define s2_14   152
+#define s2_15   154
+#define s2_16   156
+#define s2_17   158
+#define s2_18   160
+#define s2_19   162
+#define s2_20   164
+#define s2_21   166
+#define s2_22   168
+#define s2_23   170
+#define s2_24   172
+#define s2_25   174
+#define s2_26   176
+#define s2_27   178
+#define s2_28   180
+#define s2_29   182
+#define s2_30   184
+
+#define s3_0    186
+#define s3_1    188
+#define s3_2    190
+#define s3_3    192
+#define s3_4    194
+#define s3_5    196
+#define s3_6    198
+#define s3_7    200
+#define s3_8    202
+#define s3_9    204
+#define s3_10   206
+#define s3_11   208
+#define s3_12   210
+#define s3_13   212
+#define s3_14   214
+#define s3_15   216
+#define s3_16   218
+#define s3_17   220
+#define s3_18   222
+#define s3_19   224
+#define s3_20   226
+#define s3_21   228
+#define s3_22   230
+#define s3_23   232
+#define s3_24   234
+#define s3_25   236
+#define s3_26   238
+#define s3_27   240
+#define s3_28   242
+#define s3_29   244
+#define s3_30   246
+
+#define flg_sp2 465
+#define flg_sp3 466
+
+; --- Global System Variables ---
+#define CHIRU_MODE              8084
+#define UMINEKOEND              2901
+#define UMINEKOEND_MUSIC_FLG    3701
+#define UMINEKOEND_CG_FLG       3702
+#define music_box_count         3705
+#define UMINEKOEND_FLG          3925
+#define UMINEKOEND_TIPS_FLG     3926
+#define UMINEKOEND_TIPS_CHA_FLG 3927
+
+#define dlg_vol                 8013
+#define sfx_vol                 8014
+#define bgm_vol                 8015
+#define bgm_chapter_display     8068
+
+#define me_current_vol_1        425
+#define me_current_vol_2        426
+#define me_current_vol_3        427
+#define me_current_vol_4        428
+#define me_current_vol_5        429
+#define me_current_vol_6        430
+#define me_current_vol_7        431
+
+#define me_enable_1             432
+#define me_enable_2             433
+#define me_enable_3             434
+#define me_enable_4             435
+#define me_enable_5             436
+#define me_enable_6             437
+#define me_enable_7             438
+
+#define me_num_1                439
+#define me_num_2                440
+#define me_num_3                441
+#define me_num_4                442
+#define me_num_5                443
+#define me_num_6                444
+#define me_num_7                445
+
+#define bgm_current_id          451
+#define bgm_current_vol         452
+
+#define play_scene              2315
+#define grim_scene              2319
+#define r_display               2301
+#define r_display_cha           2305
+#define r_display_cha_ma        2306
+#define r_display_cha_enj       2307
+#define r_display_grim          2308
+#define r_display_tips          2310
+#define r_display_side          2318
+#define r_tea_bea               2302
+#define r_u_tea_flg             2303
+#define r_ber_flg               2304
+
+#define flag_scenario_1_op      4500
+#define flag_scenario_8_ura     4656
+
+arr "active_slots", %, 260
+arr "slot_xpos", %, 260
+arr "slot_ypos", %, 260
+arr "witch_slots", %, 260
+arr "bg_slots", %, 260
+arr "slot_alpha", %, 260
+
+arr "set_mask_file", $, 4
+arr "set_enabled", %, 4
+arr "set_xpos", %, 4
+arr "set_ypos", %, 4
+arr "set_alpha", %, 4
+
+mov set_enabled[0], 1
+mov set_enabled[1], 1
+mov set_enabled[2], 1
+mov set_enabled[3], 1
+mov set_alpha[0], 255
+mov set_alpha[1], 255
+mov set_alpha[2], 255
+mov set_alpha[3], 255
+
+mov %_active_m_slot, -1
+mov %__current_speaker_slot, -1
+mov %stage_dirty, 1
+mov %render_busy, 0
+
+; Default volumes if uninitialized
+if %bgm_vol <= 0 then
+    mov %bgm_vol, 50
+end
+if %sfx_vol <= 0 then
+    mov %sfx_vol, 50
+end
+if %dlg_vol <= 0 then
+    mov %dlg_vol, 50
+end
+
+&set_name_window
+	call init_textbox
+	mov %_cur_wndmode, 0
+return
+
+&set_name_window_non
+	call init_textbox
+	mov %_cur_wndmode, 0
+return
+
+&set_window_simple
+	get %_sw_x, %_sw_y
+	if %_sw_x == 0 then
+		mov %_sw_x, 80
+	end
+	if %_sw_y == 0 then
+		mov %_sw_y, 320
+	end
+	set_box 0, "preset", "nvl"
+	set_box 0, "rect", %_sw_x, %_sw_y, 1920 - (%_sw_x * 2), 1080 - %_sw_y - 60
+	set_box 0, "padding", 28, 22, 28, 20
+	set_box 1, "visible", 0
+	mov %_cur_wndmode, 1
+return
+
+&textoff
+	set_box 0, "visible", 0
+	set_box 1, "visible", 0
+return
+
+&texton
+	set_box 0, "visible", 1
+return
+
+&waits
+	get %_ms
+	if %_ms > 0 then
+		mov %render_busy, 1
+		wait %_ms
+		mov %render_busy, 0
+	end
+return
+
+&wait2k
+	get %_ms
+	if %_ms > 0 then
+		mov %render_busy, 1
+		wait %_ms
+		mov %render_busy, 0
+	end
+return
+
+&lbg2
+	get %_lbg_slot, $_lbg_name
+	call lbg, %_lbg_slot, $_lbg_name
+return
+
+&&lss 5
+    get %_lss_slot, $_lss_sec, $_lss_key
+
+    mov $_lss_path, PATH_TO_SPRITES
+    add $_lss_path, $_lss_sec
+    add $_lss_path, "/1/"
+    add $_lss_path, $_lss_sec
+    add $_lss_path, "_"
+    add $_lss_path, $_lss_key
+    add $_lss_path, ".png"
+
+    ; lookahead mode: we warm up the body and mouth in the cache 3 steps forward
+    if %__lookahead == 1 then
+        load_tex $_lss_path, -1
+        mov $_m_pre, PATH_TO_SPRITES
+        add $_m_pre, $_lss_sec
+        add $_m_pre, "/2/"
+        add $_m_pre, $_lss_sec
+        add $_m_pre, "_"
+        add $_m_pre, $_lss_key
+        add $_m_pre, ".png"
+        load_tex $_m_pre, -1
+        return
+    end
+
+    ; normal mode: instantly put from the cache into the slot
+    free_slot %_lss_slot
+    free_slot %_lss_slot + 1
+    dyn_slot %_lss_slot + 1, 0
+    mov active_slots[%_lss_slot], 1
+    mov active_slots[%_lss_slot + 1], 0
+    mov slot_xpos[%_lss_slot], 0
+    mov slot_ypos[%_lss_slot], 0
+    mov slot_alpha[%_lss_slot], 255
+    lsp $_lss_path, %_lss_slot
+    call apply_spr_coords, %_lss_slot, $_lss_sec, $_lss_key
+    call save_char_slot, $_lss_sec, %_lss_slot, $_lss_key
+    call sync_speaker_slot
+return
+
+&&lbg 3
+    get %_lbg_slot, $_lbg_name
+    if $_lbg_name == "black" or $_lbg_name == "white" then
+        if %__lookahead == 1 then
+            return
+        end
+        mov active_slots[%_lbg_slot], 1
+        mov bg_slots[%_lbg_slot], 1
+        bg $_lbg_name, %_lbg_slot
+        return
+    end
+
+    mov $_lbg_path, PATH_TO_BG
+    add $_lbg_path, $_lbg_name
+    add $_lbg_path, ".png"
+
+	; as lss 
+    if %__lookahead == 1 then
+        load_tex $_lbg_path, -1
+        return
+    end
+
+    ; as lss 
+    mov active_slots[%_lbg_slot], 1
+    mov bg_slots[%_lbg_slot], 1
+    bg $_lbg_path, %_lbg_slot
+    call apply_bg_coords, %_lbg_slot, $_lbg_name
+
+    if %_lbg_slot == s0_5 or %_lbg_slot == s0_17 then
+        set_slot %_lbg_slot, "blend", "add", 0
+    end
+return
+
+&csp_slot
+    get %_csp_param
+    mov %_csp_mouth, %_csp_param + 1
+
+    if witch_slots[%_csp_param] == 1 then
+        mov witch_slots[%_csp_param], 0
+        free_slot %_csp_mouth
+        dyn_slot %_csp_mouth, 0
+        set_slot %_csp_param, "shatter", 700, 0
+        mov %stage_dirty, 1
+        mov %render_busy, 1
+        wait 700
+        mov %render_busy, 0
+    end
+
+    free_slot %_csp_param
+    free_slot %_csp_mouth
+    dyn_slot %_csp_mouth, 0
+    mov active_slots[%_csp_param], 0
+    mov active_slots[%_csp_mouth], 0
+    mov bg_slots[%_csp_param], 0
+    mov slot_xpos[%_csp_param], 0
+    mov slot_ypos[%_csp_param], 0
+    if %_csp_param == %__current_speaker_slot then
+        mov %__current_speaker_slot, -1
+    end
+    mov %stage_dirty, 1
+return
+
+&csp_rst
+    free_slot -1
+    mov %_i, 0
+    while %_i < 260 do
+        mov active_slots[%_i], 0
+        mov bg_slots[%_i], 0
+        mov witch_slots[%_i], 0
+        mov slot_xpos[%_i], 0
+        mov slot_ypos[%_i], 0
+        mov slot_alpha[%_i], 255
+        inc %_i
+    end
+    call reset_char_slots
+    mov %__current_speaker_slot, -1
+    mov %_active_m_slot, -1
+    mov %stage_dirty, 1
+return
+
+&csp_grst
+	call csp_rst
+return
+
+&flush
+	get %_print_efe, %_print_delay
+	mov %stage_dirty, 1
+	mov %render_busy, 1
+	if %_print_delay > 0 then
+		print %_print_efe, %_print_delay
+	else
+		print %_print_efe
+	end
+	mov %stage_dirty, 1
+	mov %render_busy, 0
+return
+
+&flush2
+	get %_print_efe, %_print_delay
+	call flush, %_print_efe, %_print_delay
+return
+
+&spt
+    get $_prop, %_slot, %_val, %_dur
+    if $_prop == "xpos" or $_prop == "XPOS" then
+        mov slot_xpos[%_slot], %_val
+    end
+    if $_prop == "ypos" or $_prop == "YPOS" then
+        mov slot_ypos[%_slot], %_val
+    end
+    if $_prop == "alpha" or $_prop == "ALPHA" then
+        mov slot_alpha[%_slot], %_val
+    end
+    set_slot %_slot, $_prop, %_val, %_dur
+    set_slot %_slot + 1, $_prop, %_val, %_dur
+    mov %stage_dirty, 1
+    if %_dur > 0 then
+        mov %render_busy, 1
+        wait %_dur
+        mov %stage_dirty, 1
+        mov %render_busy, 0
+    end
+return
+
+&spt2
+    get $_prop, %_slot, %_val, %_dur
+    if $_prop == "xpos" or $_prop == "XPOS" then
+        mov slot_xpos[%_slot], %_val
+    end
+    if $_prop == "ypos" or $_prop == "YPOS" then
+        mov slot_ypos[%_slot], %_val
+    end
+    if $_prop == "alpha" or $_prop == "ALPHA" then
+        mov slot_alpha[%_slot], %_val
+    end
+    set_slot %_slot, $_prop, %_val, %_dur
+    set_slot %_slot + 1, $_prop, %_val, %_dur
+return
+
+&aspt
+	get $_prop, %_slot, %_target, %_dur
+	if $_prop == "xpos" or $_prop == "XPOS" then
+		mov slot_xpos[%_slot], %_target
+	end
+	if $_prop == "ypos" or $_prop == "YPOS" then
+		mov slot_ypos[%_slot], %_target
+	end
+	if $_prop == "alpha" or $_prop == "ALPHA" then
+    	mov slot_alpha[%_slot], %_target
+	end
+	set_slot %_slot, $_prop, %_target, %_dur
+	set_slot %_slot + 1, $_prop, %_target, %_dur
+	mov %stage_dirty, 1
+	if %_dur > 0 then
+		mov %render_busy, 1
+		wait %_dur
+		mov %stage_dirty, 1
+		mov %render_busy, 0
+	end
+return
+
+&aspt2
+    get $_prop, %_slot, %_target, %_dur
+
+    if $_prop == "breakup" then
+        mov witch_slots[%_slot], 1
+        if %_dur <= 0 then
+            if %_target >= 500 then
+                set_slot %_slot, "visible", 0, 0
+                set_slot %_slot + 1, "visible", 0, 0
+                mov %stage_dirty, 1
+            end
+            return
+        end
+
+        mov %_last_spt_dur, %_dur
+        mov %render_busy, 1
+        if %_target == 0 then
+            set_slot %_slot, "assemble", %_dur, 0
+        else
+            set_slot %_slot, "shatter", %_dur, 0
+            mov witch_slots[%_slot], 0
+        end
+        mov %stage_dirty, 1
+        return
+    end
+
+    if $_prop == "xpos" or $_prop == "XPOS" then
+        mov slot_xpos[%_slot], %_target
+    end
+    if $_prop == "ypos" or $_prop == "YPOS" then
+        mov slot_ypos[%_slot], %_target
+    end
+	if $_prop == "alpha" or $_prop == "ALPHA" then
+    	mov slot_alpha[%_slot], %_target
+	end
+    if %_dur > 0 then
+        mov %_last_spt_dur, %_dur
+    end
+    set_slot %_slot, $_prop, %_target, %_dur
+    set_slot %_slot + 1, $_prop, %_target, %_dur
+    mov %stage_dirty, 1
+return
+
+&sptwait
+	get $_prop, %_slot
+	if %_last_spt_dur > 0 then
+		mov %render_busy, 1
+		wait %_last_spt_dur
+		mov %_last_spt_dur, 0
+		mov %stage_dirty, 1
+		mov %render_busy, 0
+	end
+return
+
+&sptwait2
+	get $_prop, %_slot
+	call sptwait, $_prop, %_slot
+return
+
+&vsp2
+	get %_slot, %_vis
+	mov active_slots[%_slot], %_vis
+	set_slot %_slot, "visible", %_vis, 0
+	set_slot %_slot + 1, "visible", %_vis, 0
+	mov %stage_dirty, 1
+return
+
+&blend_mod
+	get %_slot, $_mode
+	set_slot %_slot, "blend", $_mode, 0
+	set_slot %_slot + 1, "blend", $_mode, 0
+	mov %stage_dirty, 1
+return
+
+&blend_mod2
+	get %_slot, $_mode
+	set_slot %_slot, "blend", $_mode, 0
+	set_slot %_slot + 1, "blend", $_mode, 0
+	mov %stage_dirty, 1
+return
+
+&blend_mode
+	get %_slot, $_mode
+	set_slot %_slot, "blend", $_mode, 0
+	set_slot %_slot + 1, "blend", $_mode, 0
+	mov %stage_dirty, 1
+return
+
+&blend_mode2
+	get %_slot, $_mode
+	set_slot %_slot, "blend", $_mode, 0
+	set_slot %_slot + 1, "blend", $_mode, 0
+	mov %stage_dirty, 1
+return
+
+&color_mod
+	get %_slot, %_col
+	set_slot %_slot, "color", %_col, 0
+	set_slot %_slot + 1, "color", %_col, 0
+	mov %stage_dirty, 1
+return
+
+&color_mod2
+	get %_slot, %_col
+	set_slot %_slot, "color", %_col, 0
+	set_slot %_slot + 1, "color", %_col, 0
+	mov %stage_dirty, 1
+return
+
+&mono
+	get %_mono_mode
+	if %_mono_mode == 0 then
+		mov %_mono_flg, 0
+		set_slot 0, "color", #FFFFFF, 0
+		mov %stage_dirty, 1
+        return
+	end
+	mov %_mono_flg, %_mono_mode
+	if %_mono_mode == 1 then
+		set_slot 0, "color", #CCCCCC, 0
+	end
+	if %_mono_mode == 2 then
+		set_slot 0, "color", #FF4444, 0
+	end
+	if %_mono_mode == 3 then
+		set_slot 0, "color", #C8AB82, 0
+	end
+	mov %stage_dirty, 1
+return
+
+&break_glass
+	call textoff
+	mov %render_busy, 1
+	wait 167
+	mov $_p_hana, PATH_TO_GRAPHICS
+	add $_p_hana, "/system/clock/hana1.png"
+	lsp $_p_hana, s0_28
+	mov active_slots[s0_28], 1
+	set_slot s0_28, "alpha", 150, 0
+	call flush, 7, 0
+	wait 1000
+	call lbg, s0_27, "black"
+	call lbg, s0_28, "black"
+	call flush, 2, 0
+	call stop_all_audio
+	free_slot s0_27
+	free_slot s0_28
+	mov active_slots[s0_27], 0
+	mov active_slots[s0_28], 0
+	mov %stage_dirty, 1
+	mov %render_busy, 0
+return
+
+&break_glass2
+	call textoff
+	mov %render_busy, 1
+	wait 167
+	call lbg, s0_27, "black"
+	set_slot s0_27, "alpha", 150, 0
+	call flush, 1, 0
+	mov $_p_ware, PATH_TO_GRAPHICS
+	add $_p_ware, "/system/clock/ware.png"
+	lsp $_p_ware, s0_28
+	mov active_slots[s0_28], 1
+	call stop_all_audio
+	call seplay, 9, 1006, 71
+	call flush, 1, 0
+	wait 1000
+	call lbg, s0_28, "black"
+	call flush, 2, 0
+	free_slot s0_27
+	free_slot s0_28
+	mov active_slots[s0_27], 0
+	mov active_slots[s0_28], 0
+	mov %stage_dirty, 1
+	mov %render_busy, 0
+return
+
+&break_glass3
+	call textoff
+	mov %render_busy, 1
+	wait 167
+	mov $_p_hana, PATH_TO_GRAPHICS
+	add $_p_hana, "/system/clock/hana1.png"
+	lsp $_p_hana, s0_28
+	mov active_slots[s0_28], 1
+	set_slot s0_28, "alpha", 150, 0
+	call flush, 7, 0
+	wait 1500
+	call lbg, s0_27, "black"
+	call lbg, s0_28, "black"
+	call vol_mix_fade, 2667
+	call vol_bgm, -1, 2667
+	call flush, 10, 2000
+	free_slot s0_27
+	free_slot s0_28
+	mov active_slots[s0_27], 0
+	mov active_slots[s0_28], 0
+	mov %stage_dirty, 1
+	mov %render_busy, 0
+return
+
+&break_glass4
+	call textoff
+	mov %render_busy, 1
+	wait 167
+	call lbg, s0_27, "black"
+	set_slot s0_27, "alpha", 150, 0
+	call flush, 1, 0
+	mov $_p_ware, PATH_TO_GRAPHICS
+	add $_p_ware, "/system/clock/ware.png"
+	lsp $_p_ware, s0_28
+	mov active_slots[s0_28], 1
+	call stop_all_audio
+	call seplay, 9, 1006, 71
+	call flush, 1, 0
+	wait 1000
+	call lbg, s0_28, "black"
+	call flush, 10, 2000
+	free_slot s0_27
+	free_slot s0_28
+	mov active_slots[s0_27], 0
+	mov active_slots[s0_28], 0
+	mov %stage_dirty, 1
+	mov %render_busy, 0
+return
+
+&display_clock
+	get %_clk_x, %_clk_y, %_clk_scale, %_start_min, %_end_min, %_clk_sfx, %_clk_sfx2
+	mov %render_busy, 1
+	mov %_start_m_hand, 0 - (%_start_min * 6)
+	mov %_start_h_hand, 0 - (%_start_min / 2)
+	mov %_end_m_hand,   0 - (%_end_min * 6)
+	mov %_end_h_hand,   0 - (%_end_min / 2)
+	mov $_c_base, PATH_TO_GRAPHICS
+	add $_c_base, "/system/clock/clock.png"
+	mov $_c_min, PATH_TO_GRAPHICS
+	add $_c_min, "/system/clock/clock_m.png"
+	mov $_c_hour, PATH_TO_GRAPHICS
+	add $_c_hour, "/system/clock/clock_h.png"
+	mov $_c_cent, PATH_TO_GRAPHICS
+	add $_c_cent, "/system/clock/clock_c.png"
+	lsp $_c_base, s0_17
+	set_slot s0_17, "xpos", %_clk_x, 0
+	set_slot s0_17, "ypos", %_clk_y, 0
+	set_slot s0_17, "scalex", %_clk_scale, 0
+	set_slot s0_17, "scaley", %_clk_scale, 0
+	lsp $_c_min, s0_18
+	set_slot s0_18, "xpos", %_clk_x, 0
+	set_slot s0_18, "ypos", %_clk_y, 0
+	set_slot s0_18, "scalex", %_clk_scale, 0
+	set_slot s0_18, "scaley", %_clk_scale, 0
+	set_slot s0_18, "rot", %_start_m_hand, 0
+	lsp $_c_hour, s0_19
+	set_slot s0_19, "xpos", %_clk_x, 0
+	set_slot s0_19, "ypos", %_clk_y, 0
+	set_slot s0_19, "scalex", %_clk_scale, 0
+	set_slot s0_19, "scaley", %_clk_scale, 0
+	set_slot s0_19, "rot", %_start_h_hand, 0
+	lsp $_c_cent, s0_20
+	set_slot s0_20, "xpos", %_clk_x, 0
+	set_slot s0_20, "ypos", %_clk_y, 0
+	set_slot s0_20, "scalex", %_clk_scale, 0
+	set_slot s0_20, "scaley", %_clk_scale, 0
+	call flush, 2, 0
+	if %_clk_sfx == 1 then
+		call meplay, 5, 1051, 71
+	else
+		call meplay, 5, 1050, 71
+	end
+	mov %_step, 1
+	for %_step to 10 do
+		mov %_cur_m, %_start_m_hand + ((%_end_m_hand - %_start_m_hand) * %_step) / 10
+		mov %_cur_h, %_start_h_hand + ((%_end_h_hand - %_start_h_hand) * %_step) / 10
+		set_slot s0_18, "rot", %_cur_m, 0
+		set_slot s0_19, "rot", %_cur_h, 0
+		mov %stage_dirty, 1
+		wait 50
+	end
+	call stop_me, 5
+	if %_clk_sfx2 == 1 then
+		call seplay, 3, 1052, 71
+		wait 23000
+	end
+	wait 100
+	free_slot s0_17
+	free_slot s0_18
+	free_slot s0_19
+	free_slot s0_20
+	mov %stage_dirty, 1
+	mov %render_busy, 0
+return
+
+&display_clock2
+	get %_clk_x, %_clk_y, %_clk_scale, %_start_min, %_end_min, %_clk_sfx, %_clk_sfx2
+	call display_clock, %_clk_x, %_clk_y, %_clk_scale, %_start_min, %_end_min, %_clk_sfx, %_clk_sfx2
+return
+
+&flg_p
+	mov %_flg_tx, 700
+	mov %_flg_ty, -900
+	mov %_flg_ox, 800
+	mov %_flg_oy, -900
+	inc %_flg_o
+	if %_flg_o >= 10 then
+		mov %_flg_o, 0
+		inc %_flg_t
+	end
+	if %_flg_t >= 10 then
+		mov %_flg_t, 0
+	end
+	itoa $_d1, %_flg_o
+	mov $_p1, PATH_TO_GRAPHICS
+	add $_p1, "/system/num/"
+	add $_p1, $_d1
+	add $_p1, ".png"
+	if %_flg_t > 0 then
+		itoa $_d10, %_flg_t
+		mov $_p10, PATH_TO_GRAPHICS
+		add $_p10, "/system/num/"
+		add $_p10, $_d10
+		add $_p10, ".png"
+		lsp $_p10, flg_sp2
+		set_slot flg_sp2, "xpos", %_flg_tx, 0
+		set_slot flg_sp2, "ypos", %_flg_ty, 0
+		set_slot flg_sp2, "visible", 1, 0
+	else
+		free_slot flg_sp2
+	end
+	lsp $_p1, flg_sp3
+	set_slot flg_sp3, "xpos", %_flg_ox, 0
+	set_slot flg_sp3, "ypos", %_flg_oy, 0
+	call seplay, 1, 70, 100
+	print 1
+	mov %stage_dirty, 1
+return
+
+&format_audio_id
+	get %_id
+	itoa $0, %_id
+	if %_id < 10 then
+		mov $_pad, "00"
+		add $_pad, $0
+		mov $0, $_pad
+	elif %_id < 100 then
+		mov $_pad, "0"
+		add $_pad, $0
+		mov $0, $_pad
+	end
+return
+
+&bgmplay
+	get %id, %vol, %once
+	if %id <= 0 then
+		stop_bgm
+        return
+	end
+	if %vol <= 0 then
+		mov %vol, 100
+	end
+	format_audio_id %id
+	mov $bgm_path, PATH_TO_BGM
+	add $bgm_path, "umib_"
+	add $bgm_path, $0
+	add $bgm_path, ".ogg"
+	mov %real_vol, (%bgm_vol * %vol) / 100
+	if %once == 1 then
+		play_bgm $bgm_path, %real_vol, 0
+	else
+		play_bgm $bgm_path, %real_vol, 1
+	end
+return
+
+&bgmplay2
+	get %id, %vol, %once
+	call bgmplay %id, %vol, %once
+return
+
+&meplay
+	get %channel, %id, %vol
+	if %id <= 0 then
+		stop_se %channel + 15
+        return
+	end
+	if %vol <= 0 then
+		mov %vol, 100
+	end
+	format_audio_id %id
+	mov $me_path, PATH_TO_SE
+	add $me_path, "umilse_"
+	add $me_path, $0
+	add $me_path, ".ogg"
+	mov %real_vol, (%sfx_vol * %vol) / 100
+	play_se %channel + 15, $me_path, %real_vol
+return
+
+&seplay
+	get %channel, %id, %vol
+	if %id <= 0 then
+		stop_se %channel + 2
+        return
+	end
+	if %vol <= 0 then
+		mov %vol, 100
+	end
+	format_audio_id %id
+	mov $se_path, PATH_TO_SE
+	add $se_path, "umise_"
+	add $se_path, $0
+	add $se_path, ".ogg"
+	mov %real_vol, (%sfx_vol * %vol) / 100
+	play_se %channel + 2, $se_path, %real_vol
+return
+
+&stop_me
+	get %_me_ch
+	if %_me_ch < 1 or %_me_ch > 7 then
+        return
+	end
+	stop_se %_me_ch + 15
+	if %_me_ch == 1 then
+		mov %me_enable_1, 0
+		mov %me_current_vol_1, 100
+	end
+	if %_me_ch == 2 then
+		mov %me_enable_2, 0
+		mov %me_current_vol_2, 100
+	end
+	if %_me_ch == 3 then
+		mov %me_enable_3, 0
+		mov %me_current_vol_3, 100
+	end
+	if %_me_ch == 4 then
+		mov %me_enable_4, 0
+		mov %me_current_vol_4, 100
+	end
+	if %_me_ch == 5 then
+		mov %me_enable_5, 0
+		mov %me_current_vol_5, 100
+	end
+	if %_me_ch == 6 then
+		mov %me_enable_6, 0
+		mov %me_current_vol_6, 100
+	end
+	if %_me_ch == 7 then
+		mov %me_enable_7, 0
+		mov %me_current_vol_7, 100
+	end
+return
+
+&stop_me_all
+	mov %_i, 1
+	for %_i to 7 do
+		call stop_me, %_i
+	end
+return
+
+&stop_se_all
+	mov %_ch, 0
+	for %_ch to 15 do
+		stop_se %_ch
+	end
+return
+
+&stop_all_audio
+	stop_bgm
+	mov %bgm_current_id, 0
+	mov %bgm_current_vol, %bgm_vol
+	call stop_me_all
+	call stop_se_all
+return
+
+&vol_bgm
+	get %Rel_vol_bgm, %Vol_dur
+	if %Rel_vol_bgm <= 0 then
+		mov %bgm_current_vol, 0
+		mov %bgm_current_id, 0
+		fade_bgm 0, %Vol_dur
+        return
+	end
+	mov %bgm_current_vol, %Rel_vol_bgm
+	mov %_real_bgm, (%bgm_vol * %Rel_vol_bgm) / 100
+	fade_bgm %_real_bgm, %Vol_dur
+return
+
+&vol_me
+	get %Me_Channel, %Rel_vol_me, %Vol_dur
+	if %Me_Channel < 1 or %Me_Channel > 7 then
+        return
+	end
+	if %Rel_vol_me <= 0 then
+		fade_se %Me_Channel + 15, 0, %Vol_dur
+		call stop_me, %Me_Channel
+        return
+	end
+	if %Me_Channel == 1 then
+		mov %me_current_vol_1, %Rel_vol_me
+	end
+	if %Me_Channel == 2 then
+		mov %me_current_vol_2, %Rel_vol_me
+	end
+	if %Me_Channel == 3 then
+		mov %me_current_vol_3, %Rel_vol_me
+	end
+	if %Me_Channel == 4 then
+		mov %me_current_vol_4, %Rel_vol_me
+	end
+	if %Me_Channel == 5 then
+		mov %me_current_vol_5, %Rel_vol_me
+	end
+	if %Me_Channel == 6 then
+		mov %me_current_vol_6, %Rel_vol_me
+	end
+	if %Me_Channel == 7 then
+		mov %me_current_vol_7, %Rel_vol_me
+	end
+	mov %_real_me, (%sfx_vol * %Rel_vol_me) / 100
+	fade_se %Me_Channel + 15, %_real_me, %Vol_dur
+return
+
+&vol_se
+	get %Se_Channel, %Rel_vol_se, %Vol_dur
+	if %Se_Channel < 1 or %Se_Channel > 12 then
+        return
+	end
+	if %Rel_vol_se <= 0 then
+		fade_se %Se_Channel + 2, 0, %Vol_dur
+        return
+	end
+	mov %_real_se, (%sfx_vol * %Rel_vol_se) / 100
+	fade_se %Se_Channel + 2, %_real_se, %Vol_dur
+return
+
+&vol_mix_fade
+	get %Vol_dur
+	fade_se -1, 0, %Vol_dur
+return
+
+&fede
+	get %_fede_mode, %_fede_dur
+	if %_fede_dur <= 0 then
+		mov %_fede_dur, 500
+	end
+	if %_fede_mode == 1 then
+		fade_bgm 0, %_fede_dur
+		wait %_fede_dur
+		mov %bgm_current_id, 0
+		mov %bgm_current_vol, %bgm_vol
+        return
+	end
+	if %_fede_mode == 0 then
+		fade_bgm 0, %_fede_dur
+		fade_se -1, 0, %_fede_dur
+		wait %_fede_dur
+		call stop_all_audio
+        return
+	end
+	if %_fede_mode == 10 then
+		mov %_ch, 16
+		for %_ch to 22 do
+			fade_se %_ch, 0, %_fede_dur
+		end
+		wait %_fede_dur
+		call stop_me_all
+        return
+	end
+	if %_fede_mode >= 11 and %_fede_mode <= 17 then
+		mov %_me_idx, %_fede_mode - 10
+		fade_se %_me_idx + 15, 0, %_fede_dur
+		wait %_fede_dur
+		call stop_me, %_me_idx
+	end
+return
+
+&z_order_override
+	get %_zslot, %_ztarget
+	set_slot %_zslot, "z_order", %_ztarget, 0
+	mov %stage_dirty, 1
+return
+
+&z_order_override2
+	get %_zslot, %_ztarget
+	set_slot %_zslot, "z_order", %_ztarget, 0
+	mov %stage_dirty, 1
+return
+
+&rain_load
+	get %_rslot
+	mov active_slots[%_rslot], 1
+	mov $_rtex, PATH_TO_BG
+	add $_rtex, "rain/drop.png"
+	set_slot %_rslot, "particle_base", $_rtex, 0
+	set_slot %_rslot, "particle_blend", "add", 0
+	mov %stage_dirty, 1
+return
+
+&rain_params
+	get %_rslot, %_amt, %_spd, %_wnd
+	mul %_spd, 5
+	set_slot %_rslot, "particle_amount", %_amt, 0
+	set_slot %_rslot, "particle_speed", %_spd, 0
+	set_slot %_rslot, "particle_wind", %_wnd, 0
+	mov %stage_dirty, 1
+return
+
+&rain_pause
+	get %_rslot
+	set_slot %_rslot, "particle_pause", 1, 0
+	mov %stage_dirty, 1
+return
+
+&rain_resume
+	get %_rslot
+	set_slot %_rslot, "particle_pause", 0, 0
+	mov %stage_dirty, 1
+return
+
+&rumble
+	get %amp, %dur
+	if %amp <= 0 then
+		mov %amp, 12
+	end
+	if %dur <= 0 then
+		mov %dur, 350
+	end
+	mov %render_busy, 1
+	agpt "quakexamp", %amp, %dur
+	agpt "quakeyamp", %amp, %dur
+	gptwait "quakexamp"
+	mov %render_busy, 0
+return
+
+&d_continue
+	get $_dc_text
+	printl $_dc_text, 0
+return
+
+&wait_on_d
+	printl "", 1
+return
+
+&wait_for_d
+	printl "", 2
+return
+
+&log_reset
+    call csp_rst
+    call lbg, s0_0, "black"
+    set_box 0, "clear"
+    set_box 0, "visible", 0
+    set_box 1, "clear"
+    set_box 1, "visible", 0
+    mov %stage_dirty, 1
+return
+
+&new_chapter
+    get $_chapter_time, $_chapter_title
+    mov %stage_dirty, 1
+return
+
+&gstc
+    get %_gstc_id
+return
+
+&csp
+    get %_csp_p
+    if %_csp_p == msk1 then
+        call clear_set_mask, 1
+        return
+    end
+    if %_csp_p == msk2 then
+        call clear_set_mask, 2
+        return
+    end
+    if %_csp_p == msk3 then
+        call clear_set_mask, 3
+        return
+    end
+    if %_csp_p < -1 then
+        mov %_set_id, -10 - %_csp_p
+        call csp_set, %_set_id
+        return
+    end
+    if %_csp_p >= 0 then
+        call csp_slot, %_csp_p
+    end
+return
+
+&csp_set
+    get %_set_id
+	mov set_mask_file[%_set_id], ""
+    mov %_s_from, %_set_id * 62
+    mov %_s_to, %_s_from + 60
+    mov %_cur, %_s_from
+    while %_cur <= %_s_to do
+        free_slot %_cur
+        free_slot %_cur + 1
+        dyn_slot %_cur + 1, 0
+        mov active_slots[%_cur], 0
+        mov active_slots[%_cur + 1], 0
+        mov bg_slots[%_cur], 0
+        mov witch_slots[%_cur], 0
+        mov slot_xpos[%_cur], 0
+        mov slot_ypos[%_cur], 0
+        add %_cur, 2
+    end
+    mov %stage_dirty, 1
+return
+
+&reset_set
+    get %_set_id
+    call csp_set, %_set_id
+return
+
+&anim2
+	get %_ap_slot, $_ap_file, %_ap_loop
+	mov $_ap_path, PATH_TO_ANIMS
+	add $_ap_path, $_ap_file 
+	add $_ap_path, ".m2v"
+	ap %_ap_slot, $_ap_path, %_ap_loop
+	mov active_slots[%_ap_slot], 1
+	mov %stage_dirty, 1
+return
+
+&anim 
+	get %_ap_slot, $_ap_file, %_ap_loop 
+	call anim2 %_ap_slot, $_ap_file, %_ap_loop
+return 
+
+&vplay 
+	get $_video_play, %_is_v_skip 
+	mov $_f_path, PATH_TO_VIDEO
+	add $_f_path, $_video_play
+	mpegplay $_f_path, %_is_v_skip
+return 
+
+&pam
+    get %_pam_slot, $_pam_file, %_pam_skip
+
+    if $_pam_file == "op_new" then
+        mov $_pam_file, "op"
+    end
+
+    call pam_audio, $_pam_file
+
+    mov $_pam_path, PATH_TO_PAMS
+    add $_pam_path, $_pam_file
+    add $_pam_path, ".mp4"
+    mov %render_busy, 1
+    mpegplay $_pam_path, %_pam_skip
+    mov %render_busy, 0
+
+    stop_se 24
+    mov %stage_dirty, 1
+return
+
+&pam_audio
+    get $_pa_name
+    stop_se 24
+    mov $_pa_path, PATH_TO_PAMS
+    add $_pa_path, "pam/"
+
+    if $_pa_name == "op" then
+        add $_pa_path, "op.ogg"
+    elif $_pa_name == "op4" then
+        add $_pa_path, "tiruop.ogg"
+    elif $_pa_name == "op56" then
+        add $_pa_path, "ep5_op.ogg"
+    elif $_pa_name == "op78" then
+        add $_pa_path, "ep7_op.ogg"
+    else
+        add $_pa_path, $_pa_name
+        add $_pa_path, ".ogg"
+    end
+
+    play_se 24, $_pa_path, %sfx_vol
+return
+
+&mask_set
+    get %_mspr, $_mfile, %_mset
+    if %_mset < 0 or %_mset > 3 then
+        return
+    end
+
+    if $_mfile == "" then
+        mov set_mask_file[%_mset], ""
+    else
+        mov $_mpath, PATH_TO_MASKS
+        add $_mpath, $_mfile
+        add $_mpath, ".png"
+        mov set_mask_file[%_mset], $_mpath
+    end
+
+    mov %_s_from, %_mset * 62
+    mov %_s_to, %_s_from + 60
+    mov %_cur, %_s_from
+    while %_cur <= %_s_to do
+        if active_slots[%_cur] == 1 then
+            set_slot %_cur, "mask", set_mask_file[%_mset], 0
+        end
+        add %_cur, 2
+    end 
+return
+
+&clear_set_mask
+    get %_mset
+    if %_mset < 0 or %_mset > 3 then
+        return
+    end
+    mov set_mask_file[%_mset], ""
+    mov %_s_from, %_mset * 62
+    mov %_s_to, %_s_from + 60
+    mov %_cur, %_s_from
+    while %_cur <= %_s_to do
+        if active_slots[%_cur] == 1 then
+            set_slot %_cur, "mask", "", 0
+        end
+        add %_cur, 2
+    end
+return
+
+&spriteset_enable
+    get %_set_id, %_en
+    if %_set_id < 0 or %_set_id > 3 then
+        return
+    end
+    mov set_enabled[%_set_id], 1
+    if %_en == 0 then
+        mov set_enabled[%_set_id], 0
+    end
+
+    mov %_s_from, %_set_id * 62
+    mov %_s_to, %_s_from + 60
+    mov %_cur, %_s_from
+    while %_cur <= %_s_to do
+        if active_slots[%_cur] == 1 then
+            set_slot %_cur, "visible", set_enabled[%_set_id], 0
+            set_slot %_cur + 1, "visible", set_enabled[%_set_id], 0
+        end
+        add %_cur, 2
+    end 
+    mov %stage_dirty, 1
+return
+
+&aspritesetpt
+    get $_prop, %_set_id, %_target, %_dur, %_accel
+    if %_set_id < 0 or %_set_id > 3 then
+        return
+    end
+
+    if $_prop == "xpos" or $_prop == "XPOS" then
+        mov set_xpos[%_set_id], %_target
+    end
+    if $_prop == "ypos" or $_prop == "YPOS" then
+        mov set_ypos[%_set_id], %_target
+    end
+    if $_prop == "alpha" or $_prop == "ALPHA" then
+        mov set_alpha[%_set_id], %_target
+    end
+
+    if %_dur > 0 then
+        mov %_last_spt_dur, %_dur
+    end
+
+    mov %_s_from, %_set_id * 62
+    mov %_s_to, %_s_from + 60
+    mov %_cur, %_s_from
+    while %_cur <= %_s_to do
+        if active_slots[%_cur] == 1 then
+            if $_prop == "xpos" or $_prop == "XPOS" then
+                mov slot_xpos[%_cur], %_target
+            end
+            if $_prop == "ypos" or $_prop == "YPOS" then
+                mov slot_ypos[%_cur], %_target
+            end
+            if $_prop == "alpha" or $_prop == "ALPHA" then
+                mov slot_alpha[%_cur], %_target
+            end
+            set_slot %_cur, $_prop, %_target, %_dur
+            set_slot %_cur + 1, $_prop, %_target, %_dur
+        end
+        add %_cur, 2
+    end
+return
+
+&spritesetptwait
+    get $_prop, %_set_id
+    if %_last_spt_dur > 0 then
+        mov %render_busy, 1
+        wait %_last_spt_dur
+        mov %_last_spt_dur, 0
+        mov %stage_dirty, 1
+        mov %render_busy, 0
+    end
+return
+
+#endif ; UMI_FUNC
